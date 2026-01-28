@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MNIST Digit Classifier</title>
+</head>
+<body>
+    <h1>MNIST Digit Classifier</h1>
+    <input type="file" id="imageInput" accept="image/*">
+    <br><br>
+    <button onclick="predict()">Predict</button>
+    <br><br>
+    <div id="result"></div>
+
+    <script type="text/javascript">
+        async function predict() {
+            const fileInput = document.getElementById('imageInput');
+            const file = fileInput.files[0];
+            if (!file) {
+                alert("Please select an image.");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            try {const response = await fetch("http://127.0.0.1:8000/predict/", {
+                
+                    method: "POST",
+                    body: formData
+                });
+                const data = await response.json(); 
+                document.getElementById("result").innerHTML = `
+                    Predicted Class: ${data.predicted_class}<br>
+                    Confidence: ${data.confidence}
+                `;
+            } catch (error) {
+                console.error("Error:", error);
+                alert("An error occurred while making the prediction.");
+            }
+        }
+    </script>
+</body>
+</html>
