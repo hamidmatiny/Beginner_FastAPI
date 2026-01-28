@@ -21,4 +21,4 @@ venv.bak/
 
 # OS
 .DS_Store
-Thumbs.db
+Thumbs.dbmnist_random_forest.pkl
